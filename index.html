@@ -335,18 +335,86 @@
       font: inherit;
     }
 
-    dialog {
+    dialog.legal-dialog {
       border: 0;
-      border-radius: 14px;
-      max-width: 560px;
+      padding: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      max-width: 600px;
       width: calc(100% - 2rem);
-      padding: 1.5rem;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
     }
-    dialog::backdrop { background: rgba(0,0,0,0.55); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
-    .modal-head h3 { margin: 0; }
-    .modal-close { border: 0; background: var(--soft); border-radius: 8px; padding: 0.35rem 0.65rem; cursor: pointer; font-weight: 700; }
+    dialog.legal-dialog::backdrop { background: rgba(0,0,0,0.58); }
+    .legal-top {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-2) 100%);
+      color: #fff;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .legal-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: rgba(255,255,255,0.16);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+    .legal-top h3 { margin: 0; font-size: 1.25rem; }
+    .modal-close {
+      border: 0;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-radius: 10px;
+      padding: 0.45rem 0.7rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .legal-content {
+      padding: 1.25rem 1.4rem;
+      display: grid;
+      gap: 0.85rem;
+      font-size: 0.94rem;
+    }
+    .legal-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+    .legal-card strong { color: var(--green); display: block; margin-bottom: 0.25rem; }
+    .legal-foot {
+      padding: 0.95rem 1.4rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .legal-mail-btn {
+      text-decoration: none;
+      background: var(--soft);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+    }
+    .legal-done-btn {
+      border: 0;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
 
     .chat-fab {
       position: fixed;
@@ -615,12 +683,19 @@
     </div>
   </footer>
 
-  <dialog id="legalModal">
-    <div class="modal-head">
-      <h3 id="legalTitle">Informations</h3>
-      <button class="modal-close" type="button" onclick="document.getElementById('legalModal').close()">Fermer</button>
+  <dialog id="legalModal" class="legal-dialog">
+    <div class="legal-top">
+      <div>
+        <span class="legal-badge" id="legalBadge">DOCUMENT OFFICIEL</span>
+        <h3 id="legalTitle">Informations</h3>
+      </div>
+      <button class="modal-close" type="button" onclick="document.getElementById('legalModal').close()">✕</button>
     </div>
-    <div id="legalBody"></div>
+    <div id="legalBody" class="legal-content"></div>
+    <div class="legal-foot">
+      <a class="legal-mail-btn" href="mailto:contact.cheneetpellet@gmail.com">Écrire à contact.cheneetpellet@gmail.com</a>
+      <button class="legal-done-btn" type="button" onclick="document.getElementById('legalModal').close()">Fermer</button>
+    </div>
   </dialog>
 
   <button class="chat-fab" type="button" onclick="toggleChat()">💬 Une question ?</button>
@@ -637,14 +712,37 @@
 
   <script>
     const LEGAL = {
-      mentions: "<p><strong>Éditeur :</strong> Chêne &amp; Pellet — Louis Moreau, 14 Rue de l'Industrie, Zone Industrielle Nord, 21000 Dijon, France.<br /><strong>Contact :</strong> contact.cheneetpellet@gmail.com</p>",
-      cgv: "<p>Vente directe de palettes de granulés ENplus A1 et de bois dur sec. Paiement sécurisé via Stripe. Livraison sur rendez-vous.</p>",
-      retours: "<p>Pour toute réclamation ou demande de retour sous 14 jours, écrivez à contact.cheneetpellet@gmail.com avec votre numéro de commande.</p>"
+      mentions: {
+        badge: "IDENTITÉ & ÉDITION",
+        title: "Mentions légales",
+        html: `
+          <div class="legal-card"><strong>Éditeur du site</strong>Chêne &amp; Pellet — Louis Moreau</div>
+          <div class="legal-card"><strong>Adresse d'exploitation</strong>14 Rue de l'Industrie, Zone Industrielle Nord, 21000 Dijon, France</div>
+          <div class="legal-card"><strong>Contact direct</strong>contact.cheneetpellet@gmail.com</div>
+        `
+      },
+      cgv: {
+        badge: "CONDITIONS COMMERCIALES",
+        title: "Conditions Générales de Vente",
+        html: `
+          <div class="legal-card"><strong>Produits &amp; tarifs</strong>Vente directe de palettes de granulés ENplus A1 (72 / 36 sacs) et de bois dur sec en 50 cm (2 / 2,5 stères), prix TTC.</div>
+          <div class="legal-card"><strong>Paiement &amp; livraison</strong>Paiement sécurisé via Stripe. Livraison offerte en France métropolitaine (+79 € UE) sur rendez-vous téléphonique.</div>
+        `
+      },
+      retours: {
+        badge: "GARANTIE 14 JOURS",
+        title: "Retours & Remboursement",
+        html: `
+          <div class="legal-card"><strong>Délai de rétractation</strong>Demande possible sous 14 jours à compter de la réception de la palette.</div>
+          <div class="legal-card"><strong>Procédure</strong>Écrivez à contact.cheneetpellet@gmail.com avec votre numéro de commande et des photos si le colis est abîmé.</div>
+        `
+      }
     };
     function openLegal(key) {
-      document.getElementById("legalTitle").textContent =
-        key === "mentions" ? "Mentions légales" : key === "cgv" ? "Conditions Générales de Vente" : "Retours & Remboursement";
-      document.getElementById("legalBody").innerHTML = LEGAL[key] || "";
+      const item = LEGAL[key] || LEGAL.mentions;
+      document.getElementById("legalBadge").textContent = item.badge;
+      document.getElementById("legalTitle").textContent = item.title;
+      document.getElementById("legalBody").innerHTML = item.html;
       document.getElementById("legalModal").showModal();
     }
     function toggleChat() {
