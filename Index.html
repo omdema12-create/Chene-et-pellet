@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chêne et Pellet — Pellets & Bois de Chauffage Direct Stock</title>
+  <style>
+    :root {
+      --green: #1e3a2b;
+      --oak: #b4692e;
+      --oak-dark: #94521f;
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --text: #1c1c1c;
+      --muted: #5a5a5a;
+      --border: #e5e0d8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--green);
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.3px; }
+    .logo span { color: #e2a46b; }
+    .header-cta {
+      background: var(--oak);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a2b 0%, #2c523e 100%);
+      color: #fff;
+      text-align: center;
+      padding: 48px 20px 56px;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 12px; line-height: 1.2; }
+    .hero p { max-width: 620px; margin: 0 auto 22px; color: #e6ece8; font-size: 1.05rem; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 36px 20px; }
+    h2 { font-size: 1.5rem; margin-bottom: 20px; color: var(--green); text-align: center; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .tag {
+      display: inline-block;
+      background: #efe6db;
+      color: var(--oak-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .specs { list-style: none; margin: 10px 0 18px; color: var(--muted); font-size: 0.92rem; }
+    .specs li { margin-bottom: 5px; }
+    .price-box { margin-bottom: 16px; }
+    .price { font-size: 1.9rem; font-weight: 800; color: var(--green); }
+    .delivery-note { font-size: 0.82rem; color: var(--muted); }
+    .btn {
+      display: block;
+      text-align: center;
+      background: var(--oak);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--oak-dark); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .step strong { color: var(--oak); display: block; margin-bottom: 6px; }
+    .contact-box {
+      background: var(--green);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .contact-box p { color: #dce5df; margin: 8px 0 18px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn-outline {
+      border: 1px solid #fff;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Chêne <span>&amp;</span> Pellet</div>
+    <a class="header-cta" href="#offres">Commander</a>
+  </header>
+
+  <section class="hero">
+    <h1>Pellets &amp; Bois de Chauffage Sec<br />Direct Stock — Livraison France &amp; UE</h1>
+    <p>Qualité certifiée prêt à brûler, tarifs directs sans intermédiaire. Paiement sécurisé en ligne avant expédition et prise de rendez-vous immédiate.</p>
+    <div class="badges">
+      <span class="badge">✔ Stock réel disponible</span>
+      <span class="badge">✔ Livraison incluse en France</span>
+      <span class="badge">✔ Expédition UE (+79 €)</span>
+      <span class="badge">✔ Paiement sécurisé Stripe</span>
+    </div>
+  </section>
+
+  <main class="container" id="offres">
+    <h2>Nos offres directes</h2>
+    <div class="grid">
+
+      <div class="card">
+        <div>
+          <span class="tag">Meilleure vente</span>
+          <h3>1 Palette Pellets Premium</h3>
+          <ul class="specs">
+            <li>• 66 sacs de 15 kg (990 kg)</li>
+            <li>• 100 % résineux — Certifié ENplus A1</li>
+            <li>• Haut pouvoir calorifique, faible taux de cendres</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">
+            <div class="price">359 €</div>
+            <div class="delivery-note">Livraison France incluse • UE +79 €</div>
+          </div>
+          <a class="btn" href="LIEN_STRIPE_1">Commander maintenant</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Format compact</span>
+          <h3>Demi-Palette Pellets</h3>
+          <ul class="specs">
+            <li>• 33 sacs de 15 kg (495 kg)</li>
+            <li>• 100 % résineux — Certifié ENplus A1</li>
+            <li>• Idéal petit stockage ou appoint</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">
+            <div class="price">199 €</div>
+            <div class="delivery-note">Livraison France incluse • UE +79 €</div>
+          </div>
+          <a class="btn" href="LIEN_STRIPE_2">Commander maintenant</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Bois dur sec</span>
+          <h3>1 Palette Bois de Chauffage</h3>
+          <ul class="specs">
+            <li>• 1,2 m³ rangés (~2 stères)</li>
+            <li>• Chêne, hêtre, charme — Bûches 33 ou 50 cm</li>
+            <li>• Humidité &lt; 20 % — Prêt à brûler</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">
+            <div class="price">299 €</div>
+            <div class="delivery-note">Livraison France incluse • UE +79 €</div>
+          </div>
+          <a class="btn" href="LIEN_STRIPE_3">Commander maintenant</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Grand volume</span>
+          <h3>Grande Palette Bois Sec</h3>
+          <ul class="specs">
+            <li>• 2 m³ rangés (~2,7 à 3 stères)</li>
+            <li>• Chêne, hêtre, charme — Bûches 33 ou 50 cm</li>
+            <li>• Humidité &lt; 20 % — Séchage optimal</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">
+            <div class="price">369 €</div>
+            <div class="delivery-note">Livraison France incluse • UE +79 €</div>
+          </div>
+          <a class="btn" href="LIEN_STRIPE_4">Commander maintenant</a>
+        </div>
+      </div>
+
+    </div>
+
+    <h2 style="margin-top: 44px;">Comment se passe votre commande ?</h2>
+    <div class="steps">
+      <div class="step">
+        <strong>1. Paiement en ligne sécurisé</strong>
+        Choisissez votre palette et réglez directement par carte bancaire, Apple Pay ou Google Pay via Stripe.
+      </div>
+      <div class="step">
+        <strong>2. Adresse &amp; créneau de livraison</strong>
+        Juste après le paiement, indiquez votre adresse exacte, l'accès camion et vos disponibilités.
+      </div>
+      <div class="step">
+        <strong>3. Livraison directe chez vous</strong>
+        Nous vous confirmons la date par téléphone ou WhatsApp et livrons directement devant chez vous.
+      </div>
+    </div>
+
+    <section class="contact-box">
+      <h3>Une question avant de commander ?</h3>
+      <p>Besoin de vérifier un accès camion, un délai de livraison ou une photo du stock en direct ? Écrivez-nous.</p>
+      <div class="contact-links">
+        <a class="btn" href="https://wa.me/TON_TELEPHONE_WHATSAPP">Écrire sur WhatsApp</a>
+        <a class="btn-outline" href="mailto:TON_EMAIL">Envoyer un e-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Chêne et Pellet</strong> — Vente directe de granulés et bois de chauffage.<br />
+    Contact : TON_EMAIL • Paiement 100 % sécurisé avant livraison • Droit de rétractation légal de 14 jours.
+  </footer>
+
+</body>
+</html>
