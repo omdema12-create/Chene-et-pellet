@@ -3,195 +3,463 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chêne et Pellet — Pellets & Bois de Chauffage Direct Stock</title>
+  <title>Chêne et Pellet — Granulés ENplus A1 &amp; Bois de Chauffage Sec</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --green: #1e3a2b;
-      --oak: #b4692e;
-      --oak-dark: #94521f;
-      --bg: #f7f5f0;
+      --green: #162d21;
+      --green-light: #224432;
+      --oak: #c46a28;
+      --oak-hover: #a5551c;
+      --oak-soft: #f5ebe0;
+      --bg: #faf8f5;
       --card: #ffffff;
-      --text: #1c1c1c;
-      --muted: #5a5a5a;
-      --border: #e5e0d8;
+      --text: #1b1f1d;
+      --muted: #5a635e;
+      --border: #e7e2da;
+      --shadow: 0 10px 30px rgba(22, 45, 33, 0.07);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Bandeau supérieur */
+    .topbar {
+      background: #0f2017;
+      color: #e8dfd5;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      letter-spacing: 0.2px;
+    }
+    .topbar strong { color: #f2b47e; }
+
+    /* Navigation */
     header {
-      background: var(--green);
-      color: #fff;
-      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 50;
     }
-    .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.3px; }
-    .logo span { color: #e2a46b; }
-    .header-cta {
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: 1.25rem;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
       background: var(--oak);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-links a.link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-links a.link:hover { color: var(--green); }
+    .header-cta {
+      background: var(--green);
       color: #fff;
       text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
       font-size: 0.9rem;
+      transition: background 0.2s;
     }
+    .header-cta:hover { background: var(--green-light); }
+
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #1e3a2b 0%, #2c523e 100%);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(196, 106, 40, 0.22), transparent 45%),
+        linear-gradient(135deg, #162d21 0%, #234734 100%);
       color: #fff;
+      padding: 68px 20px 76px;
       text-align: center;
-      padding: 48px 20px 56px;
     }
-    .hero h1 { font-size: 2rem; margin-bottom: 12px; line-height: 1.2; }
-    .hero p { max-width: 620px; margin: 0 auto 22px; color: #e6ece8; font-size: 1.05rem; }
-    .badges {
+    .hero-inner { max-width: 760px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f4d3b4;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #dce6e0;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 12px;
     }
-    .badge {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
+    .btn-primary {
+      background: var(--oak);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(196, 106, 40, 0.35);
+      transition: transform 0.15s, background 0.2s;
     }
-    .container { max-width: 1040px; margin: 0 auto; padding: 36px 20px; }
-    h2 { font-size: 1.5rem; margin-bottom: 20px; color: var(--green); text-align: center; }
+    .btn-primary:hover { background: var(--oak-hover); transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Barre de confiance */
+    .trust-bar {
+      max-width: 1040px;
+      margin: -34px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+    .trust-grid {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      padding: 20px;
+      gap: 16px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--oak-soft);
+      color: var(--oak);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .trust-item strong { display: block; font-size: 0.9rem; color: var(--green); }
+    .trust-item span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Sections */
+    .container { max-width: 1080px; margin: 0 auto; padding: 64px 20px; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 36px; }
+    .section-head h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.75rem;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Grille produits */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 22px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(22, 45, 33, 0.11); }
+    .card.featured {
+      border: 2px solid var(--oak);
     }
     .tag {
       display: inline-block;
-      background: #efe6db;
-      color: var(--oak-dark);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
+      background: var(--oak-soft);
+      color: var(--oak-hover);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 5px 11px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
       width: fit-content;
     }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .specs { list-style: none; margin: 10px 0 18px; color: var(--muted); font-size: 0.92rem; }
-    .specs li { margin-bottom: 5px; }
-    .price-box { margin-bottom: 16px; }
-    .price { font-size: 1.9rem; font-weight: 800; color: var(--green); }
-    .delivery-note { font-size: 0.82rem; color: var(--muted); }
-    .btn {
+    .card.featured .tag {
+      background: var(--oak);
+      color: #fff;
+    }
+    .card h3 { font-size: 1.18rem; color: var(--green); margin-bottom: 12px; }
+    .specs { list-style: none; margin-bottom: 22px; color: var(--muted); font-size: 0.9rem; }
+    .specs li {
+      margin-bottom: 8px;
+      padding-left: 22px;
+      position: relative;
+    }
+    .specs li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--oak);
+      font-weight: 800;
+    }
+    .price-box {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-bottom: 16px;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 8px; }
+    .price { font-size: 2.1rem; font-weight: 800; color: var(--green); letter-spacing: -0.5px; }
+    .price-sub { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .delivery-note { font-size: 0.8rem; color: #2d6a4f; font-weight: 600; margin-top: 4px; }
+    .btn-card {
       display: block;
       text-align: center;
-      background: var(--oak);
+      background: var(--green);
       color: #fff;
       text-decoration: none;
       padding: 13px 16px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.96rem;
       transition: background 0.2s;
     }
-    .btn:hover { background: var(--oak-dark); }
+    .btn-card:hover { background: var(--green-light); }
+    .card.featured .btn-card { background: var(--oak); }
+    .card.featured .btn-card:hover { background: var(--oak-hover); }
+    .pay-mini {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Étapes */
+    .steps-section { background: #f2eee7; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
     }
     .step {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 24px;
     }
-    .step strong { color: var(--oak); display: block; margin-bottom: 6px; }
-    .contact-box {
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: var(--green);
       color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .step h3 { font-size: 1.05rem; color: var(--green); margin-bottom: 8px; }
+    .step p { font-size: 0.9rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px 20px;
-      text-align: center;
-      margin-top: 32px;
+      padding: 18px 20px;
     }
-    .contact-box p { color: #dce5df; margin: 8px 0 18px; }
-    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn-outline {
-      border: 1px solid #fff;
+    summary {
+      font-weight: 700;
+      color: var(--green);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: "+"; font-size: 1.3rem; color: var(--oak); font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 12px; color: var(--muted); font-size: 0.92rem; }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(135deg, #162d21 0%, #244835 100%);
       color: #fff;
-      text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
+      border-radius: 20px;
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
     }
+    .contact-box h3 { font-family: 'Merriweather', serif; font-size: 1.5rem; margin-bottom: 10px; }
+    .contact-box p { color: #dce6e0; max-width: 520px; margin: 0 auto 22px; font-size: 0.96rem; }
+
+    /* Footer */
     footer {
       text-align: center;
-      padding: 28px 20px;
-      font-size: 0.85rem;
+      padding: 32px 20px;
+      font-size: 0.84rem;
       color: var(--muted);
       border-top: 1px solid var(--border);
-      margin-top: 32px;
+    }
+    footer strong { color: var(--green); }
+
+    @media (max-width: 640px) {
+      .nav-links a.link { display: none; }
+      .hero { padding: 52px 18px 66px; }
     }
   </style>
 </head>
 <body>
 
+  <div class="topbar">
+    Stock disponible immédiatement • <strong>Livraison offerte en France métropolitaine</strong> • Expédition UE (+79 €)
+  </div>
+
   <header>
-    <div class="logo">Chêne <span>&amp;</span> Pellet</div>
-    <a class="header-cta" href="#offres">Commander</a>
+    <a class="logo" href="#"><span class="logo-dot"></span> Chêne &amp; Pellet</a>
+    <nav class="nav-links">
+      <a class="link" href="#offres">Nos tarifs</a>
+      <a class="link" href="#fonctionnement">Livraison</a>
+      <a class="link" href="#faq">Questions</a>
+      <a class="header-cta" href="#offres">Commander</a>
+    </nav>
   </header>
 
   <section class="hero">
-    <h1>Pellets &amp; Bois de Chauffage Sec<br />Direct Stock — Livraison France &amp; UE</h1>
-    <p>Qualité certifiée prêt à brûler, tarifs directs sans intermédiaire. Paiement sécurisé en ligne avant expédition et prise de rendez-vous immédiate.</p>
-    <div class="badges">
-      <span class="badge">✔ Stock réel disponible</span>
-      <span class="badge">✔ Livraison incluse en France</span>
-      <span class="badge">✔ Expédition UE (+79 €)</span>
-      <span class="badge">✔ Paiement sécurisé Stripe</span>
+    <div class="hero-inner">
+      <div class="hero-pill">✔ Qualité certifiée ENplus A1 &amp; Bois dur &lt; 20 %</div>
+      <h1>Granulés de Bois &amp; Bûches Sèches<br />Direct Stock, Livré Chez Vous</h1>
+      <p>Des tarifs directs sans intermédiaire pour chauffer votre foyer tout l'hiver. Paiement sécurisé en ligne et prise de rendez-vous immédiate.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#offres">Voir les offres</a>
+        <a class="btn-ghost" href="#faq">Comment ça fonctionne ?</a>
+      </div>
     </div>
   </section>
 
+  <div class="trust-bar">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">🔥</div>
+        <div>
+          <strong>Haut pouvoir calorifique</strong>
+          <span>Pellets ENplus A1 &amp; bois &lt; 20 %</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🚚</div>
+        <div>
+          <strong>Livraison sur rendez-vous</strong>
+          <span>Incluse partout en France</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🔒</div>
+        <div>
+          <strong>Paiement 100 % sécurisé</strong>
+          <span>Stripe 3D Secure, Apple &amp; Google Pay</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✔</div>
+        <div>
+          <strong>Droit de rétractation</strong>
+          <span>Garantie légale de 14 jours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main class="container" id="offres">
-    <h2>Nos offres directes</h2>
+    <div class="section-head">
+      <h2>Nos offres directes</h2>
+      <p>Tous nos prix incluent la livraison en France métropolitaine. Aucun frais caché.</p>
+    </div>
+
     <div class="grid">
 
-      <div class="card">
+      <div class="card featured">
         <div>
           <span class="tag">Meilleure vente</span>
           <h3>1 Palette Pellets Premium</h3>
           <ul class="specs">
-            <li>• 66 sacs de 15 kg (990 kg)</li>
-            <li>• 100 % résineux — Certifié ENplus A1</li>
-            <li>• Haut pouvoir calorifique, faible taux de cendres</li>
+            <li>66 sacs de 15 kg (990 kg)</li>
+            <li>100 % résineux — Certifié ENplus A1</li>
+            <li>Faible taux de cendres (&lt; 0,7 %)</li>
+            <li>Stocké à l'abri de l'humidité</li>
           </ul>
         </div>
         <div>
           <div class="price-box">
-            <div class="price">359 €</div>
-            <div class="delivery-note">Livraison France incluse • UE +79 €</div>
+            <div class="price-row">
+              <span class="price">359 €</span>
+              <span class="price-sub">TTC</span>
+            </div>
+            <div class="delivery-note">✔ Livraison France incluse (UE +79 €)</div>
           </div>
-          <a class="btn" href="LIEN_STRIPE_1">Commander maintenant</a>
+          <a class="btn-card" href="LIEN_STRIPE_1">Commander cette palette</a>
+          <div class="pay-mini">CB • Visa • Mastercard • Apple Pay</div>
         </div>
       </div>
 
@@ -200,17 +468,22 @@
           <span class="tag">Format compact</span>
           <h3>Demi-Palette Pellets</h3>
           <ul class="specs">
-            <li>• 33 sacs de 15 kg (495 kg)</li>
-            <li>• 100 % résineux — Certifié ENplus A1</li>
-            <li>• Idéal petit stockage ou appoint</li>
+            <li>33 sacs de 15 kg (495 kg)</li>
+            <li>100 % résineux — Certifié ENplus A1</li>
+            <li>Idéal petit espace de stockage</li>
+            <li>Sacs résistants et propres</li>
           </ul>
         </div>
         <div>
           <div class="price-box">
-            <div class="price">199 €</div>
-            <div class="delivery-note">Livraison France incluse • UE +79 €</div>
+            <div class="price-row">
+              <span class="price">199 €</span>
+              <span class="price-sub">TTC</span>
+            </div>
+            <div class="delivery-note">✔ Livraison France incluse (UE +79 €)</div>
           </div>
-          <a class="btn" href="LIEN_STRIPE_2">Commander maintenant</a>
+          <a class="btn-card" href="LIEN_STRIPE_2">Commander cette demi-palette</a>
+          <div class="pay-mini">CB • Visa • Mastercard • Apple Pay</div>
         </div>
       </div>
 
@@ -219,17 +492,22 @@
           <span class="tag">Bois dur sec</span>
           <h3>1 Palette Bois de Chauffage</h3>
           <ul class="specs">
-            <li>• 1,2 m³ rangés (~2 stères)</li>
-            <li>• Chêne, hêtre, charme — Bûches 33 ou 50 cm</li>
-            <li>• Humidité &lt; 20 % — Prêt à brûler</li>
+            <li>1,2 m³ rangés (~2 stères)</li>
+            <li>Chêne, hêtre et charme</li>
+            <li>Bûches 33 ou 50 cm au choix</li>
+            <li>Humidité &lt; 20 % — Prêt à brûler</li>
           </ul>
         </div>
         <div>
           <div class="price-box">
-            <div class="price">299 €</div>
-            <div class="delivery-note">Livraison France incluse • UE +79 €</div>
+            <div class="price-row">
+              <span class="price">299 €</span>
+              <span class="price-sub">TTC</span>
+            </div>
+            <div class="delivery-note">✔ Livraison France incluse (UE +79 €)</div>
           </div>
-          <a class="btn" href="LIEN_STRIPE_3">Commander maintenant</a>
+          <a class="btn-card" href="LIEN_STRIPE_3">Commander cette palette</a>
+          <div class="pay-mini">CB • Visa • Mastercard • Apple Pay</div>
         </div>
       </div>
 
@@ -238,51 +516,90 @@
           <span class="tag">Grand volume</span>
           <h3>Grande Palette Bois Sec</h3>
           <ul class="specs">
-            <li>• 2 m³ rangés (~2,7 à 3 stères)</li>
-            <li>• Chêne, hêtre, charme — Bûches 33 ou 50 cm</li>
-            <li>• Humidité &lt; 20 % — Séchage optimal</li>
+            <li>2 m³ rangés (~2,7 à 3 stères)</li>
+            <li>Chêne, hêtre et charme</li>
+            <li>Bûches 33 ou 50 cm au choix</li>
+            <li>Séchage optimal prêt à l'emploi</li>
           </ul>
         </div>
         <div>
           <div class="price-box">
-            <div class="price">369 €</div>
-            <div class="delivery-note">Livraison France incluse • UE +79 €</div>
+            <div class="price-row">
+              <span class="price">369 €</span>
+              <span class="price-sub">TTC</span>
+            </div>
+            <div class="delivery-note">✔ Livraison France incluse (UE +79 €)</div>
           </div>
-          <a class="btn" href="LIEN_STRIPE_4">Commander maintenant</a>
+          <a class="btn-card" href="LIEN_STRIPE_4">Commander cette palette</a>
+          <div class="pay-mini">CB • Visa • Mastercard • Apple Pay</div>
         </div>
       </div>
 
     </div>
-
-    <h2 style="margin-top: 44px;">Comment se passe votre commande ?</h2>
-    <div class="steps">
-      <div class="step">
-        <strong>1. Paiement en ligne sécurisé</strong>
-        Choisissez votre palette et réglez directement par carte bancaire, Apple Pay ou Google Pay via Stripe.
-      </div>
-      <div class="step">
-        <strong>2. Adresse &amp; créneau de livraison</strong>
-        Juste après le paiement, indiquez votre adresse exacte, l'accès camion et vos disponibilités.
-      </div>
-      <div class="step">
-        <strong>3. Livraison directe chez vous</strong>
-        Nous vous confirmons la date par téléphone ou WhatsApp et livrons directement devant chez vous.
-      </div>
-    </div>
-
-    <section class="contact-box">
-      <h3>Une question avant de commander ?</h3>
-      <p>Besoin de vérifier un accès camion, un délai de livraison ou une photo du stock en direct ? Écrivez-nous.</p>
-      <div class="contact-links">
-        <a class="btn" href="https://wa.me/TON_TELEPHONE_WHATSAPP">Écrire sur WhatsApp</a>
-        <a class="btn-outline" href="mailto:TON_EMAIL">Envoyer un e-mail</a>
-      </div>
-    </section>
   </main>
 
+  <section class="steps-section" id="fonctionnement">
+    <div class="container">
+      <div class="section-head">
+        <h2>Votre commande en 3 étapes simples</h2>
+        <p>Un parcours rapide, clair et entièrement sécurisé.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Paiement sécurisé</h3>
+          <p>Choisissez votre palette et réglez par carte bancaire, Apple Pay ou Google Pay sur l'interface cryptée Stripe.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Adresse &amp; créneau</h3>
+          <p>Juste après validation, vous renseignez votre adresse exacte, l'accès camion et vos jours de disponibilité.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Livraison à domicile</h3>
+          <p>Nous vous confirmons la date par téléphone ou e-mail et livrons directement devant chez vous.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="faq">
+    <div class="section-head">
+      <h2>Questions fréquentes</h2>
+      <p>Tout ce qu'il faut savoir avant de passer commande.</p>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Comment se déroule la livraison de ma palette ?</summary>
+        <p>Une fois votre commande validée, vous indiquez vos disponibilités et les conditions d'accès (portail, impasse, gravier). Nous vous contactons pour fixer le créneau précis avant le passage du livreur.</p>
+      </details>
+      <details>
+        <summary>Les pellets et le bois sont-ils vraiment prêts à brûler ?</summary>
+        <p>Oui. Nos granulés sont 100 % résineux certifiés ENplus A1 (pouvoir calorifique élevé et très peu de cendres) et notre bois dur (chêne, hêtre, charme) est séché sous 20 % d'humidité.</p>
+      </details>
+      <details>
+        <summary>Livrez-vous hors de France métropolitaine ?</summary>
+        <p>Oui, nous livrons dans toute l'Union Européenne avec un forfait transport unique de +79 € sélectionnable directement sur la page de paiement.</p>
+      </details>
+      <details>
+        <summary>Mon paiement en ligne est-il protégé ?</summary>
+        <p>Tous les paiements passent par Stripe avec chiffrement SSL et authentification 3D Secure. Vous bénéficiez également du droit de rétractation légal de 14 jours.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top: 0;">
+    <div class="contact-box">
+      <h3>Une question avant de commander ?</h3>
+      <p>Besoin de vérifier un accès camion, un délai ou une information sur nos stocks ? Notre équipe vous répond rapidement par e-mail.</p>
+      <a class="btn-primary" href="mailto:omdema12@gmail.com">Écrire à omdema12@gmail.com</a>
+    </div>
+  </section>
+
   <footer>
-    <strong>Chêne et Pellet</strong> — Vente directe de granulés et bois de chauffage.<br />
-    Contact : TON_EMAIL • Paiement 100 % sécurisé avant livraison • Droit de rétractation légal de 14 jours.
+    <strong>Chêne et Pellet</strong> — Vente directe de granulés de bois et bois de chauffage sec.<br />
+    Contact : omdema12@gmail.com • Paiement 100 % sécurisé Stripe • Droit de rétractation légal de 14 jours.
   </footer>
 
 </body>
